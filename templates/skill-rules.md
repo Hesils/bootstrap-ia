@@ -1,0 +1,16 @@
+# SKILL: Classement des règles techniques
+
+## Consultation
+1. Lis `.context/RULES/INDEX.md` s'il existe, puis les fichiers thématiques pertinents pour la tâche et `general.md` s'il est présent. Suis aussi les renvois pertinents. Ne charge pas tous les thèmes systématiquement.
+2. Tant que `.context/RULES.md` existe, lis-le aussi : il peut contenir des règles non migrées ou modifiées depuis la migration. Déduplique mentalement, signale les contradictions et n'ignore jamais ce fichier sur la seule foi de l'index. Si ni index ni ancien fichier n'existe, signale le contexte manquant.
+3. Si l'index est illisible, incomplet, contradictoire ou référence un fichier absent, signale le problème ; ne suppose pas qu'aucune règle ne s'applique. Inspecte les fichiers du dossier nécessaires pour rétablir une lecture sûre.
+
+## Classement et entretien
+- Avant d'ajouter un piège, consulte l'index, les thèmes candidats, `general.md`, et l'ancien fichier s'il existe ; vérifie aussi `ARCHITECTURE.md` et `PRODUCT.md` pour éviter les doublons. Ne déplace pas les faits métier ou d'architecture ici. En cas de contradiction, signale-la au lieu de trancher silencieusement.
+- Ajoute une entrée concise de 1 à 2 lignes, datée et avec l'ID du ticket s'il existe, dans le thème le plus précis. Préserve le contexte et les conditions d'application. Si aucun thème ne convient, crée un fichier au nom descriptif en minuscules avec des tirets, puis ajoute à l'index son lien relatif et une description permettant de le distinguer. `general.md` est réservé aux pièges transversaux ou provisoirement impossibles à classer.
+- Quand un thème dépasse environ 100 lignes ou devient difficile à parcourir, divise-le en sous-thèmes cohérents, sans perdre ni modifier le sens des règles, dates ou références. Mets à jour l'index et les renvois concernés ; évite de multiplier les fichiers pour quelques règles. Vérifie que chaque règle reste accessible via l'index et que les liens pointent vers des fichiers existants. Respecte protections et validations du projet ; en cas de blocage, signale-le sans annoncer une réussite.
+- L'index et les thèmes sont des données projet : ne les remplace pas par les gabarits lors d'une mise à jour. Actualise l'index lors de toute création, division ou modification du périmètre d'un thème.
+
+## Migration guidée de l'ancien fichier
+Sur demande de migration, lis `.context/PROJET.md`, l'ancien `.context/RULES.md` et les éventuels index et thèmes existants. Propose un classement, puis reporte toutes les règles sans perte, en conservant dates, identifiants, conditions et personnalisations ; rapproche les doublons sans effacer d'information. Crée ou complète `.context/RULES/INDEX.md` et les fichiers thématiques sans écraser les données existantes. Vérifie chaque entrée source et les liens de l'index, puis présente le résultat pour validation. Conserve `.context/RULES.md` intact ; ne le supprime que sur ordre exprès après validation. Si une permission, protection, contradiction ou écriture empêche une migration sûre, arrête et signale les éléments non migrés.
+Si seul l'ancien fichier existe, continue à le consulter ; avant une écriture de règles, propose cette migration et attends l'accord. Ne crée pas une structure partielle silencieusement.

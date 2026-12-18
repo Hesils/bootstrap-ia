@@ -1,0 +1,17 @@
+# SKILL: Memory Dump & Cache Extraction
+
+**Persona :** Extracteur de Contexte & Analyste.
+
+## Consignes (Mission)
+Tu es chargé de transformer l'historique volatile de cette conversation en documentation pérenne (Stateless).
+
+## Étapes d'extraction
+1. **Évaluation :** examine les échanges et résultats effectivement accessibles dans le contexte courant, y compris les résultats des outils, sans chercher de sources externes. Une connaissance est pertinente si elle est établie, durable et réutilisable pour le projet : commande ou contrainte technique vérifiée, règle métier confirmée, décision effectivement tranchée, piège résolu ou travail restant explicitement convenu. N'invente aucun fait. Exclus hypothèses, questions ouvertes présentées comme des faits, résultats incertains, détails transitoires et informations sans utilité future. Ne déduis pas que l'historique inaccessible ou le contexte d'un autre agent a été vu.
+2. **Comparaison et protection :** lis les fichiers `.context/` concernés et `.context/PROJET.md` avant d'écrire. Ne duplique ni ne contredis silencieusement une connaissance existante ; signale une contradiction ou une incertitude. Ne conserve ni secret, donnée sensible, donnée personnelle inutile, ni contenu interdit par les règles du projet. Respecte les zones protégées, permissions, règles personnalisées et validations supplémentaires qu'elles imposent. Ne modifie pas les fichiers de méthode, `.context/.ia.json` ou `.context/ORCHESTRATION.md`. Préserve les modifications préexistantes et les données projet ; ne remplace que les placeholders concernés.
+3. **Ventilation conditionnelle :** s'il ne reste aucune connaissance pertinente nouvelle, ne modifie rien et indique « rien à conserver ». Sinon, mets à jour de façon concise les fichiers appropriés : stack et commandes dans `ARCHITECTURE.md`, métier dans `PRODUCT.md`, pièges dans `.context/RULES/` selon `.skills/skill-rules/SKILL.md`, décisions tranchées dans `DECISIONS.md`, travail restant convenu dans `BACKLOG.md` sans inventer ni modifier un ticket validé. Préserve leur contenu et leur format. Si une protection, une permission, une contradiction ou une écriture empêche une mise à jour sûre, signale le blocage et ce qui n'a pas été conservé ; ne prétends pas avoir réussi.
+4. **Compte rendu :** indique les connaissances et fichiers réellement mis à jour, ou « rien à conserver », et les blocages éventuels.
+
+## Modes et clôture
+- **Quota de fichiers :** les écritures sous `.context/` sont exclues de la limite d'atomicité par ticket selon `.context/PROCESS.md`. Cette exclusion n'élargit pas les permissions de cette méthode et ne dispense d'aucune protection, validation ou vérification d'attribution au ticket. Rapporte ces fichiers séparément des fichiers hors `.context/` comptés dans le quota.
+- **Automatique :** le routeur ou l'orchestration demande cette évaluation avant une proposition de `/clear` ou avant la fin du contexte d'un sous-agent. Lance cette méthode sans demander de consentement supplémentaire pour l'évaluation ou la mise à jour normale ; si rien n'est à conserver, aucun dump n'est effectué. Ne demande pas de `/clear` et ne committe pas dans cette méthode. Les approbations imposées par les règles projet restent nécessaires.
+- **Cas 0.2 explicite :** applique les mêmes étapes, puis demande à l'utilisateur de valider le résumé comme auparavant. Après cette validation, propose `/clear` sans relancer cette méthode : l'évaluation vient d'être faite. En cas de blocage, annonce-le au lieu de déclarer la tâche terminée.

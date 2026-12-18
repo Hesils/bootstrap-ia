@@ -1,0 +1,63 @@
+
+=========================================================
+  🤖 FRAMEWORK AGENTIQUE (STATELESS) - CHEAT SHEET
+=========================================================
+
+🛠 COMMANDES CLI (Dans le terminal) :
+  ia init   : Initialise le framework interactif dans le dossier actuel.
+  ia update : Met à jour la méthode du projet (crée des .new si fichiers personnalisés).
+            (ia update --adopt : après la fusion Cas 0.3, rend les mises à jour automatiques)
+  ia update-all [--scan DIR] [--dry-run] : Met à jour les projets indexés ou découverts dans DIR.
+  ia clean  : Supprime les tâches cochées [x] de .context/BACKLOG.md.
+  ia help   : Affiche ce guide rapide.
+
+🧠 WORKFLOW IA (Les commandes à taper à votre IA) :
+  Sélectionnez l'agent Copilot ia, puis indiquez-lui le Cas à exécuter.
+  Ou invoquez /concevoir (Cas 1), /coder (Cas 2), /recetter (Cas 3),
+  /retouche (Cas 4) ou /orchestrer. Exemple : /concevoir ajouter une recherche ;
+  /coder ticket 42 ; /recetter ticket 42 ; /retouche corriger une typo.
+  Le texte est interprété par l'IA, sans substitution native supposée :
+  si votre client ne le transmet pas après la commande, indiquez-le ensuite.
+
+  [ MIGRATION & RECOVERY ]
+  👉 Cas 0.1 : "Exécute le Cas 0.1 sur les fichiers OLD_*.md" 
+      -> (L'IA écrase les templates vides pour y injecter votre ancienne doc).
+  👉 Cas 0.2 : "Exécute le Cas 0.2" 
+      -> (Memory Dump : L'IA évalue et conserve les connaissances durables utiles).
+
+  👉 Cas 0.3 : "Exécute le Cas 0.3" (après "ia update")
+      -> (L'IA fusionne les fichiers .new dans vos fichiers de méthode sans perdre votre personnalisation).
+
+  [ LE CYCLE DE DÉVELOPPEMENT NORMAL ]
+  👉 Cas 1 (Conception) : "Exécute le Cas 1 pour [Ton idée/Bug]"
+      -> (L'IA rédige les tickets et propose une orchestration, sans la lancer).
+  👉 Cas 2 (Exécution)  : "Exécute le Cas 2"
+      -> (L'IA code le ticket actif du BACKLOG, limite d'atomicité de PROCESS.md).
+  👉 Cas 3 (QA & Audit) : "Exécute le Cas 3"
+      -> (L'IA valide, note les pièges, coche et purge ; commit après accord).
+
+  À tout moment, /orchestrer ou « orchestre les tickets du backlog » scanne
+  les tickets ouverts et propose leur multisélection via ask_user. Après Cas 1,
+  les nouveaux tickets sont présélectionnés, les autres décochés ; sinon aucun.
+  Un accord explicite valide les seuls tickets sélectionnés et lance
+  l'orchestrateur, commits normaux de clôture inclus : Cas 2 puis Cas 3
+  par ticket via sous-agents, en séquence. Si ask_user ou la multisélection
+  requise est indisponible, ou si la sélection est vide, l'agent s'arrête.
+  Les blocages et les approbations requises remontent à l'utilisateur ; aucun push.
+  L'état durable est dans .context/ORCHESTRATION.md ; après /clear, demander
+  explicitement la reprise. La voie manuelle reste disponible.
+  
+  [ LA VOIE RAPIDE ]
+  👉 Cas 4 (Fast Track) : "Exécute le Cas 4 : corrige la typo ligne 42 de App.js"
+      -> (Modification éclair sans passer par les lourdeurs du Backlog).
+
+📌 PERSONNALISATION : n'éditez jamais .github/agents/ia.agent.md, PROCESS.md ni les skills
+  (régénérés par ia update). Vos règles propres au projet vont dans .context/PROJET.md.
+
+⚠️ RÈGLE D'OR (STATELESS) :
+  En mode manuel, faites un "/clear" (ou ouvrez un nouveau chat) entre chaque Cas :
+  Cas 1 → /clear → Cas 2 → /clear → Cas 3 → commit → /clear.
+  Avant /clear, l'IA évalue la mémoire et ne conserve que les nouveautés utiles.
+  En orchestration, chaque Cas 2 ou 3 capture son contexte avant de le quitter ;
+  aucun /clear n'est demandé pendant le cycle.
+=========================================================

@@ -1,0 +1,9 @@
+#!/usr/bin/env bash
+set -o pipefail
+export LC_ALL=C
+shopt -u patsub_replacement 2>/dev/null || :
+IA_HOME=$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")" && pwd -P) || exit 1
+# shellcheck source=linux/json.sh
+source "$IA_HOME/linux/json.sh"
+source "$IA_HOME/linux/cli.sh"
+ia_main "$@"
